@@ -29,7 +29,7 @@ export async function onRequest({ request, env }) {
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${input.model}:generateContent`,
       {
-        method: "POST", redirect: "error", signal: AbortSignal.timeout(55000),
+        method: "POST", redirect: "manual", signal: AbortSignal.timeout(55000),
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({ contents: [{ parts: [{ text: input.prompt }] }] })
       }
@@ -38,7 +38,12 @@ export async function onRequest({ request, env }) {
       return json({ error: response.status === 429 ? "Gemini is rate limited." : "Gemini request failed." },
         response.status === 429 ? 429 : 502);
     }
-    const result = await response.json();
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      return json({ error: "Gemini returned an unusable response." }, 502);
+    }
     const text = result.candidates?.[0]?.content?.parts
       ?.filter(part => !part.thought && typeof part.text === "string").map(part => part.text).join("");
     if (!text?.trim()) return json({ error: "Gemini returned no usable text." }, 502);
