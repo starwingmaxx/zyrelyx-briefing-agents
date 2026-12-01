@@ -47,8 +47,8 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000` and select **Run sample briefing**. For a live run
 with this static server, open **Bring your own Gemini key**, enter a key, select
-a model, and submit a research topic. The default model is Gemini 2.5 Flash and
-Gemini 2.5 Pro is also selectable.
+a model, and submit a research topic. The default model is Gemini 4 Hydrogen and
+Gemini 4 Neon, Carbon, and Argon are also selectable.
 
 You can also open `index.html` directly for sample replay. The file-mode
 fallback embeds the same fixture because browsers generally restrict local

@@ -1,7 +1,7 @@
 "use strict";
 
 const agentNames = ["Planner", "Researcher", "Writer", "Verifier"];
-const modelNames = ["gemini-2.5-flash", "gemini-2.5-pro"];
+const modelNames = ["gemini-4-hydrogen", "gemini-4-neon", "gemini-4-carbon", "gemini-4-argon"];
 const wikiOrigin = "https://en.wikipedia.org";
 const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
 

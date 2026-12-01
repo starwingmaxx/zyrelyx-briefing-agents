@@ -1,4 +1,4 @@
-const models = new Set(["gemini-2.5-flash", "gemini-2.5-pro"]);
+const models = new Set(["gemini-4-hydrogen", "gemini-4-neon", "gemini-4-carbon", "gemini-4-argon"]);
 
 function json(body, status = 200) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
