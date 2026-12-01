@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a research question into a sourced briefing with an independent citation check.">
+  <title>Briefing Agents</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="agents.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./"><span aria-hidden="true">▤</span> Briefing Agents</a>
+      <a class="nav-link" href="#workflow">How it works <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <h1>Research with<br><em>receipts.</em></h1>
+      <p>Turn a topic into a sourced briefing. Four agents plan, research, and write it, then independently re-fetch and check the evidence behind every citation.</p>
+    </section>
+    <section id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title" class="eyebrow">How it works</h2>
+      <ol class="workflow">
+        <li><strong>Planner</strong><span>Frames the questions</span></li>
+        <li><strong>Researcher</strong><span>Retrieves Wikipedia evidence</span></li>
+        <li><strong>Writer</strong><span>Drafts a cited briefing</span></li>
+        <li><strong>Verifier</strong><span>Checks every citation</span></li>
+      </ol>
+    </section>
+
+    <div class="workspace">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <div class="panel-heading">
+          <h2 id="setup-title">New briefing</h2>
+          <span id="mode" class="badge" role="status">Checking proxy…</span>
+        </div>
+        <form id="briefing-form" novalidate>
+          <label for="topic">Research topic</label>
+          <textarea id="topic" rows="3" maxlength="500" placeholder="e.g. The history of the International Space Station" aria-describedby="validation"></textarea>
+          <p class="error" id="validation" role="alert" hidden></p>
+          <label for="model">Gemini model</label>
+          <select id="model">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+          </select>
+          <details id="key-settings">
+            <summary>Bring your own Gemini key</summary>
+            <label for="key">Gemini API key</label>
+            <input id="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-note">
+            <p id="key-note" class="muted">Your key is stored locally in your browser only and is sent directly to Google when BYOK is active. Clear the field to remove it.</p>
+          </details>
+          <div class="actions">
+            <button id="generate" type="submit">Generate briefing <span aria-hidden="true">↗</span></button>
+            <button id="sample" class="secondary" type="button">Run sample briefing</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel trace" aria-labelledby="trace-title">
+        <div class="panel-heading">
+          <h2 id="trace-title">Live agent trace</h2>
+          <button class="text-button" id="download" type="button" disabled>Download JSON</button>
+        </div>
+        <progress id="progress" max="4" value="0" aria-label="Agents completed"></progress>
+        <ol id="stages" class="stages"></ol>
+        <ol id="run-log" class="run-log" role="log" aria-label="Timestamped run log"></ol>
+        <p id="run-status" class="muted" role="status">Waiting for a briefing.</p>
+      </section>
+    </div>
+
+    <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+      <div class="panel-heading result-heading">
+        <div>
+          <span id="delivery" class="badge"></span>
+          <h2 id="result-title"></h2>
+        </div>
+        <button id="copy" type="button" class="secondary">Copy Markdown</button>
+      </div>
+      <article id="document" class="document"></article>
+      <section class="evidence" aria-labelledby="sources-title">
+        <h3 id="sources-title">Sources</h3>
+        <ol id="sources" class="sources"></ol>
+      </section>
+      <section class="evidence" aria-labelledby="report-title">
+        <div class="panel-heading">
+          <h3 id="report-title">Verification report</h3>
+          <strong id="score" class="badge"></strong>
+        </div>
+        <p id="report-note" class="muted"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Citation verification results">
+          <table>
+            <thead><tr><th scope="col">Citation</th><th scope="col">Source</th><th scope="col">Verdict</th><th scope="col">Detail</th></tr></thead>
+            <tbody id="verdicts"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>Built for the Zyrelyx Global AI Hackathon 2026 (Round 1 sprint, Dec 1–7, 2026)</span>
+    <span>Solo builder <a href="https://github.com/starwingmaxx">starwingmaxx</a> · <a href="https://github.com/starwingmaxx/zyrelyx-briefing-agents">Repository</a></span>
+  </footer>
+  <script type="application/json" id="offline-sample">
+{
+  "topic": "The history of the International Space Station",
+  "planner": {
+    "questions": [
+      "Which earlier station programs converged?",
+      "How did the first module's role change?",
+      "When did long-duration occupancy begin?"
+    ],
+    "scope": "Cover the station's origins, Zarya's evolving role, and the first long-duration crew using source excerpts for each milestone.",
+    "angles": [
+      "International Space Station",
+      "Zarya (ISS module)",
+      "Expedition 1"
+    ]
+  },
+  "researcher": {
+    "sources": [
+      {
+        "title": "International Space Station",
+        "url": "https://en.wikipedia.org/w/api.php?format=json&origin=%2A&action=query&prop=extracts&explaintext=1&exintro=1&titles=International+Space+Station&redirects=1&formatversion=2",
+        "excerpt": "The station combines two previously planned crewed Earth-orbiting stations: the United States' Space Station Freedom and the Soviet Union's Mir-2."
+      },
+      {
+        "title": "Zarya (ISS module)",
+        "url": "https://en.wikipedia.org/w/api.php?format=json&origin=%2A&action=query&prop=extracts&explaintext=1&exintro=1&titles=Zarya+%28ISS+module%29&redirects=1&formatversion=2",
+        "excerpt": "As the ISS expanded, Zarya's role shifted primarily to storage, both internally and in its external fuel tanks."
+      },
+      {
+        "title": "Expedition 1",
+        "url": "https://en.wikipedia.org/w/api.php?format=json&origin=%2A&action=query&prop=extracts&explaintext=1&exintro=1&titles=Expedition+1&redirects=1&formatversion=2",
+        "excerpt": "Expedition 1 was the first long-duration expedition to the International Space Station (ISS). The three-person crew stayed aboard the station for 136 days, from 2 November 2000 to 19 March 2001."
+      }
+    ],
+    "notes": [
+      {
+        "question": "What does the evidence cover?",
+        "text": "The excerpts cover the precursor stations, Zarya, and Expedition 1."
+      }
+    ]
+  },
+  "writer": "## Executive summary\nThe station combines two previously planned crewed Earth-orbiting stations: the United States' Space Station Freedom and the Soviet Union's Mir-2 [1].\n\n## Which earlier station programs converged?\nThe station combines two previously planned crewed Earth-orbiting stations: the United States' Space Station Freedom and the Soviet Union's Mir-2 [1].\n\n## How did the first module's role change?\nAs the ISS expanded, Zarya's role shifted primarily to storage, both internally and in its external fuel tanks [2].\n\n## When did long-duration occupancy begin?\nExpedition 1 was the first long-duration expedition to the International Space Station (ISS) [3].\nThe three-person crew stayed aboard the station for 136 days, from 2 November 2000 to 19 March 2001 [3].\n\n## Key findings\n- The three-person crew stayed aboard the station for 136 days, from 2 November 2000 to 19 March 2001 [3].\n\n## Open questions\n- How did the partner agencies divide responsibility as the station expanded?\n- Is there evidence for the draft claim that the first crew hosted four visiting Space Shuttles [3]?",
+  "verifier": [
+    {
+      "source": "International Space Station",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "International Space Station",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Zarya (ISS module)",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Expedition 1",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Expedition 1",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Expedition 1",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Expedition 1",
+      "verdict": "FLAGGED",
+      "detail": "The sample extract does not support a count of four visiting Space Shuttles.",
+      "advisory": "NOT_SUPPORTED · The excerpt does not establish four visiting Shuttle missions."
+    }
+  ]
+}
+  </script>
+</body>
+</html>

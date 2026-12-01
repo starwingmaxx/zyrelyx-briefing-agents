@@ -1,0 +1,86 @@
+{
+  "topic": "The history of the International Space Station",
+  "planner": {
+    "questions": [
+      "Which earlier station programs converged?",
+      "How did the first module's role change?",
+      "When did long-duration occupancy begin?"
+    ],
+    "scope": "Cover the station's origins, Zarya's evolving role, and the first long-duration crew using source excerpts for each milestone.",
+    "angles": [
+      "International Space Station",
+      "Zarya (ISS module)",
+      "Expedition 1"
+    ]
+  },
+  "researcher": {
+    "sources": [
+      {
+        "title": "International Space Station",
+        "url": "https://en.wikipedia.org/w/api.php?format=json&origin=%2A&action=query&prop=extracts&explaintext=1&exintro=1&titles=International+Space+Station&redirects=1&formatversion=2",
+        "excerpt": "The station combines two previously planned crewed Earth-orbiting stations: the United States' Space Station Freedom and the Soviet Union's Mir-2."
+      },
+      {
+        "title": "Zarya (ISS module)",
+        "url": "https://en.wikipedia.org/w/api.php?format=json&origin=%2A&action=query&prop=extracts&explaintext=1&exintro=1&titles=Zarya+%28ISS+module%29&redirects=1&formatversion=2",
+        "excerpt": "As the ISS expanded, Zarya's role shifted primarily to storage, both internally and in its external fuel tanks."
+      },
+      {
+        "title": "Expedition 1",
+        "url": "https://en.wikipedia.org/w/api.php?format=json&origin=%2A&action=query&prop=extracts&explaintext=1&exintro=1&titles=Expedition+1&redirects=1&formatversion=2",
+        "excerpt": "Expedition 1 was the first long-duration expedition to the International Space Station (ISS). The three-person crew stayed aboard the station for 136 days, from 2 November 2000 to 19 March 2001."
+      }
+    ],
+    "notes": [
+      {
+        "question": "What does the evidence cover?",
+        "text": "The excerpts cover the precursor stations, Zarya, and Expedition 1."
+      }
+    ]
+  },
+  "writer": "## Executive summary\nThe station combines two previously planned crewed Earth-orbiting stations: the United States' Space Station Freedom and the Soviet Union's Mir-2 [1].\n\n## Which earlier station programs converged?\nThe station combines two previously planned crewed Earth-orbiting stations: the United States' Space Station Freedom and the Soviet Union's Mir-2 [1].\n\n## How did the first module's role change?\nAs the ISS expanded, Zarya's role shifted primarily to storage, both internally and in its external fuel tanks [2].\n\n## When did long-duration occupancy begin?\nExpedition 1 was the first long-duration expedition to the International Space Station (ISS) [3].\nThe three-person crew stayed aboard the station for 136 days, from 2 November 2000 to 19 March 2001 [3].\n\n## Key findings\n- The three-person crew stayed aboard the station for 136 days, from 2 November 2000 to 19 March 2001 [3].\n\n## Open questions\n- How did the partner agencies divide responsibility as the station expanded?\n- Is there evidence for the draft claim that the first crew hosted four visiting Space Shuttles [3]?",
+  "verifier": [
+    {
+      "source": "International Space Station",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "International Space Station",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Zarya (ISS module)",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Expedition 1",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Expedition 1",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Expedition 1",
+      "verdict": "VERIFIED",
+      "detail": "The full claim appears in the sample evidence.",
+      "advisory": "SUPPORTED · The excerpt states this directly."
+    },
+    {
+      "source": "Expedition 1",
+      "verdict": "FLAGGED",
+      "detail": "The sample extract does not support a count of four visiting Space Shuttles.",
+      "advisory": "NOT_SUPPORTED · The excerpt does not establish four visiting Shuttle missions."
+    }
+  ]
+}
